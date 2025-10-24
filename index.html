@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JS aula tema escuro</title>
+</head>
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        transition: background-color 0.5s, color 0.5s;
+        margin: 0;
+        padding: 0;
+    }
+
+    main {
+        margin-top: 120px;
+    }
+
+    body.claro {
+        background-color: azure;
+        color: black;
+    }
+
+    body.escuro {
+        background-color: black;
+        color: azure;
+    }
+
+    h1 {
+        transition: color 0.4s;
+    }
+
+    button {
+        background-color: blue;
+        color: white;
+        border: none;
+        padding: 12px 24px;
+        font-size: 1rem;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: all 0.3s;
+        margin-top: 20px;
+    }
+
+    button:hover {
+        background-color: blue;
+    }
+</style>
+<body class="claro">
+    <main>
+        <h1 id="titulo">Modo Claro</h1>
+        <p>Daora né? teste agora o outro tema, o tema claro</p>
+        <button id="botao">Ativar modo escuro</button>
+    </main>
+
+<script>
+    const botao = document.getElementById("botao");
+    const titulo = document.getElementById("titulo");
+    const body = document.body;
+
+    // Adiciona o evento de clique
+    botao.addEventListener("click", () => {
+    // Verifica se o modo atual é claro
+    if (body.classList.contains("claro")) {
+        // Troca para o modo escuro
+        body.classList.replace("claro", "escuro");
+        titulo.textContent = "Modo Escuro 🌙";
+        botao.textContent = "Ativar modo claro ☀️";
+    } else {
+        // Troca para o modo claro
+        body.classList.replace("escuro", "claro");
+        titulo.textContent = "Modo Claro ☀️";
+        botao.textContent = "Ativar modo escuro 🌙";
+    }
+    });
+
+</script>
+</body>
+</html>
